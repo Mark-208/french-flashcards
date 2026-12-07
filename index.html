@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>French Flashcards - UFAR</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- thin blue / white / red bar on top -->
+  <div class="flagbar"><span></span><span></span><span></span></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="logo">Fr</div>
+        <div>
+          <div class="brand-title">French Flashcards</div>
+          <div class="brand-sub">UFAR &middot; &Eacute;dito A1 (Units 1&ndash;8)</div>
+        </div>
+      </div>
+      <nav class="tabs">
+        <button class="tab active" data-view="cards">&#9776; Cards</button>
+        <button class="tab" data-view="quiz">&#10024; Quiz</button>
+        <button class="tab" data-view="words">&#128214; Words</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= CARDS TAB ================= -->
+    <section id="view-cards">
+
+      <!-- stats panel: unit filter (unit.js), counters (known.js, score.js) -->
+      <div class="panel">
+        <div class="panel-row">
+          <label class="small-label" for="unit-select">UNIT</label>
+          <select id="unit-select"></select>
+          <div class="pills">
+            <span id="known-count" class="pill green"></span>
+            <span id="streak" class="pill amber"></span>
+            <span id="score" class="pill indigo"></span>
+          </div>
+        </div>
+        <div class="progress-row">
+          <div class="progress"><div id="progress-fill"></div></div>
+          <span id="progress-text">0%</span>
+        </div>
+      </div>
+
+      <!-- toolbar: options.js, audio.js, shuffle.js, words.js -->
+      <div class="toolbar">
+        <div class="toolbar-left">
+          <button id="direction" class="chip">&#8644; FR &rarr; EN</button>
+          <button id="unlearned" class="chip">&#9663; Unlearned only</button>
+          <button id="speed" class="chip">&#9201; 1.0&times;</button>
+        </div>
+        <div class="toolbar-right">
+          <button id="shuffle" class="chip">&#128256; Shuffle</button>
+          <button id="add-word" class="chip dark">+ Add word</button>
+        </div>
+      </div>
+
+      <!-- the flashcard: flip.js writes the text -->
+      <div id="card" class="card" tabindex="0">
+        <div class="card-top">
+          <span id="card-unit" class="tag"></span>
+          <span id="card-counter" class="counter"></span>
+        </div>
+        <div class="card-middle">
+          <div id="card-label" class="card-label"></div>
+          <div id="card-text" class="card-text"></div>
+          <button id="listen" class="listen">&#128266; Listen</button>
+        </div>
+        <div class="card-hint">&#8635; Tap card or press Space to flip</div>
+      </div>
+
+      <!-- action buttons -->
+      <div class="actions">
+        <div class="actions-left">
+          <button id="prev" class="chip big">&lsaquo; Prev</button>
+          <button id="next" class="chip big">Next &rsaquo;</button>
+        </div>
+        <div class="actions-middle">
+          <button id="wrong" class="chip big missed">&#10005; Missed</button>
+          <button id="right" class="chip big gotit">&#10003; Got it</button>
+        </div>
+        <div class="actions-right">
+          <button id="known" class="chip big">Mark Known</button>
+          <button id="reset-score" class="chip big" title="Reset score">&#8634;</button>
+        </div>
+      </div>
+
+      <p class="shortcuts">
+        Shortcuts:
+        <kbd>Space</kbd> flip &middot;
+        <kbd>&larr;</kbd><kbd>&rarr;</kbd> navigate &middot;
+        <kbd>A</kbd> audio &middot;
+        <kbd>K</kbd> known
+      </p>
+    </section>
+
+    <!-- ================= QUIZ TAB (quiz.js) ================= -->
+    <section id="view-quiz" hidden>
+      <div id="quiz-box" class="panel quiz-box"></div>
+    </section>
+
+    <!-- ================= WORDS TAB (words.js) ================= -->
+    <section id="view-words" hidden>
+      <div class="panel">
+        <h2>Add a word</h2>
+        <form id="add-form" class="add-form">
+          <input id="add-fr" type="text" placeholder="French (e.g. le livre)" autocomplete="off">
+          <input id="add-en" type="text" placeholder="English (e.g. the book)" autocomplete="off">
+          <select id="add-unit"></select>
+          <button type="submit" class="chip dark">Add</button>
+        </form>
+        <p id="add-message" class="muted"></p>
+      </div>
+
+      <div class="panel">
+        <div class="panel-row">
+          <input id="word-search" type="search" placeholder="Search a word..." class="search">
+          <span id="word-count" class="muted"></span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Fran&ccedil;ais</th><th>English</th><th>Unit</th><th>Known</th></tr></thead>
+            <tbody id="word-table"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Order matters: data first, then the core, then one file per feature. -->
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+  <script src="tabs.js"></script>
+  <script src="flip.js"></script>
+  <script src="shuffle.js"></script>
+  <script src="known.js"></script>
+  <script src="score.js"></script>
+  <script src="unit.js"></script>
+  <script src="options.js"></script>
+  <script src="audio.js"></script>
+  <script src="quiz.js"></script>
+  <script src="words.js"></script>
+</body>
+</html>
