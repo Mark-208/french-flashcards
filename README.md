@@ -1,6 +1,6 @@
 # French Flashcards for UFAR
 
-**Live app:** https://YOUR-USERNAME.github.io/YOUR-REPO/   <!-- replace this -->
+**Live app:** https://Mark-208.github.io/french-flashcards/   <!-- replace this -->
 
 ## What it does
 A one-page web app to practise French vocabulary for UFAR courses. Click a card to
